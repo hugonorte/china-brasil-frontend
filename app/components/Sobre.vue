@@ -29,7 +29,7 @@
           <p class="sobre__description">
             Em 2004, fundou o Centro Cultural China-Brasil Yuan Aiping, com filiais em Pequim e Xangai, onde
             são ministrados cursos de chinês para brasileiros e de português para chineses. É autora de mais
-            de 20 livros didáticos, foi eleita em 2015 pelo governo chinês uma das melhores professoras de
+            de 20 obras publicadas, foi eleita em 2015 pelo governo chinês uma das melhores professoras de
             mandarim do mundo e, em 2017, recebeu o Título de Cidadã do Estado do Rio de Janeiro.
           </p>
 

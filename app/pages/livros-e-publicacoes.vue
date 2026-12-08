@@ -7,6 +7,7 @@ definePageMeta({
 })
 
 const livros = livrosData as Livro[]
+const colecoes = getLivroColecoes(livros)
 
 const seoTitle = 'Livros para Aprender Mandarim e Português para Chineses | Yuan Aiping'
 const seoDescription =
@@ -93,17 +94,41 @@ useHead({
       </p>
     </section>
 
-    <!-- 2. Catálogo -->
+    <!-- 2. Catálogo organizado por coleção e nível -->
     <section class="page-section" aria-labelledby="catalog-title">
       <div class="catalog__header">
         <h2 id="catalog-title">Nossos livros</h2>
         <p class="catalog__count">{{ livros.length }} títulos</p>
       </div>
-      <ul class="catalog" data-cy="catalogo-livros">
-        <li v-for="(livro, index) in livros" :key="livro.link_para_compra" class="catalog__item">
-          <CardLivro :livro="livro" :eager="index < 3" />
-        </li>
-      </ul>
+
+      <div class="collections" data-cy="catalogo-livros">
+        <section
+          v-for="(colecao, colIndex) in colecoes"
+          :key="colecao.id"
+          class="collection"
+          :aria-labelledby="`colecao-${colecao.id}`"
+        >
+          <header class="collection__header">
+            <div>
+              <h3 :id="`colecao-${colecao.id}`" class="collection__title">{{ colecao.titulo }}</h3>
+              <p class="collection__subtitle">{{ colecao.subtitulo }}</p>
+            </div>
+            <p class="collection__count">
+              {{ colecao.livros.length }} {{ colecao.livros.length === 1 ? 'título' : 'títulos' }}
+            </p>
+          </header>
+
+          <ul class="catalog">
+            <li
+              v-for="(livro, index) in colecao.livros"
+              :key="livro.link_para_compra"
+              class="catalog__item"
+            >
+              <CardLivro :livro="livro" :eager="colIndex === 0 && index < 3" />
+            </li>
+          </ul>
+        </section>
+      </div>
     </section>
 
     <!-- 3. Produção editorial -->
@@ -155,6 +180,49 @@ useHead({
   }
 }
 
+.collections {
+  display: flex;
+  flex-direction: column;
+  gap: $space-12;
+}
+
+.collection {
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: $space-2 $space-4;
+    padding-bottom: $space-4;
+    margin-bottom: $space-6;
+    border-bottom: $border-subtle;
+  }
+
+  // Especificidade extra para sobrepor o :deep(h3) do TextContent.
+  & &__title {
+    margin: 0 0 $space-1;
+    color: $color-heading-text;
+    font-size: $font-size-heading-md;
+  }
+
+  & &__subtitle {
+    margin: 0;
+    max-width: none;
+    color: $color-muted-text;
+    font-size: $font-size-body-sm;
+  }
+
+  &__count {
+    margin: 0;
+    width: auto;
+    color: $color-muted-text;
+    font-size: $font-size-caption;
+    font-weight: $weight-semibold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
 .catalog {
   display: grid;
   gap: $space-6;
@@ -174,7 +242,7 @@ useHead({
     align-items: baseline;
     justify-content: space-between;
     gap: $space-2 $space-4;
-    margin-bottom: $space-6;
+    margin-bottom: $space-8;
 
     h2 {
       margin: 0;
@@ -182,6 +250,7 @@ useHead({
   }
 
   &__count {
+    width: auto;
     color: $color-muted-text;
     font-size: $font-size-body-sm;
     font-weight: $weight-semibold;

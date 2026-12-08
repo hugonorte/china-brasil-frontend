@@ -8,7 +8,15 @@
  */
 export const contactSubjectGroups = [
   {
-    label: 'Consultoria',
+    label: 'Treinamento In Company e Cursos',
+    options: [
+      { key: 'incompany-executivos-brasileiros', label: 'Treinamento In Company: mandarim para executivos brasileiros' },
+      { key: 'incompany-executivos-chineses', label: 'Treinamento In Company: português do Brasil para executivos chineses' },
+      { key: 'curso-formacao-professores', label: 'Curso de formação de professores' },
+    ],
+  },
+  {
+    label: 'Consultoria Brasil–China',
     options: [
       { key: 'consultoria-abertura-empresas', label: 'Consultoria: abertura de empresas' },
       { key: 'consultoria-networking', label: 'Consultoria: networking' },
@@ -16,19 +24,11 @@ export const contactSubjectGroups = [
     ],
   },
   {
-    label: 'Cursos',
+    label: 'Livros, Intercâmbio Cultural e outros',
     options: [
-      { key: 'curso-formacao-professores', label: 'Curso de formação de professores' },
-      { key: 'incompany-executivos-brasileiros', label: 'Cursos para executivos brasileiros in company' },
-      { key: 'incompany-executivos-chineses', label: 'Cursos para executivos chineses in company' },
-    ],
-  },
-  {
-    label: 'Outros assuntos',
-    options: [
+      { key: 'livros-duvidas', label: 'Livros e Materiais Didáticos' },
+      { key: 'intercambio', label: 'Intercâmbio Cultural' },
       { key: 'palestras', label: 'Palestras' },
-      { key: 'livros-duvidas', label: 'Livros didáticos: dúvidas gerais' },
-      { key: 'intercambio', label: 'Intercâmbio' },
     ],
   },
 ] as const

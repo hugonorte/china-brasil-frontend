@@ -11,9 +11,11 @@ describe('Footer — rodapé do site', () => {
 
   it('exibe os links principais do site', () => {
     const expected: Array<[string, string]> = [
-      ['Home', '/'],
+      ['Início', '/'],
+      ['Treinamento In Company', '/conexao-empresarial-estrategica/treinamento-executivos'],
       ['Consultoria', '/conexao-empresarial-estrategica/consultoria'],
       ['Livros', '/livros-e-publicacoes'],
+      ['Intercâmbio Cultural', '/intercambio-cultural'],
       ['Sobre', '/sobre-a-china-brasil'],
       ['Contato', '/contato'],
     ]

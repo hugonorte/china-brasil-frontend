@@ -16,6 +16,11 @@ export default defineNuxtConfig({
   },
 
   vite: {
+    optimizeDeps: {
+      // Pré-otimiza as dependências usadas na página /contato para evitar
+      // erro 504 (Outdated Optimize Dep) no nuxt dev ao navegar via SPA.
+      include: ['vee-validate', '@vee-validate/zod', 'zod'],
+    },
     css: {
       preprocessorOptions: {
         scss: {

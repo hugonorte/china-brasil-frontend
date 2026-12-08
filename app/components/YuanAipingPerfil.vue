@@ -26,11 +26,13 @@ const roles = [
   'Intercâmbio cultural China–Brasil',
 ]
 
+// PENDENTE ANTES DA PUBLICAÇÃO: confirmar se as 5 unidades e os polos em Pequim e Xangai
+// referem-se à estrutura atual ou exclusivamente à trajetória histórica.
 const facts = [
   { value: '1997', label: 'Chegada ao Rio de Janeiro' },
   { value: '2004', label: 'Fundação do Centro Cultural China–Brasil' },
-  { value: '+20', label: 'Obras didáticas publicadas no Brasil e na China' },
-  { value: '5', label: 'Unidades, incluindo polos em Pequim e Xangai' },
+  { value: '20+', label: 'Mais de 20 obras publicadas no Brasil e na China' },
+  { value: '5', label: 'Unidades na trajetória, incluindo Pequim e Xangai' },
 ]
 
 const recognitions: Recognition[] = [
@@ -179,33 +181,37 @@ useHead({
               dedicada à educação, ao ensino de idiomas e à aproximação cultural entre a China e o Brasil.
             </p>
             <p>
-              Professora e autora de <strong>mais de 20 obras didáticas</strong> publicadas nos dois países, é
+              Professora e autora de <strong>mais de 20 obras publicadas</strong> nos dois países, é
               fundadora do <strong>Centro Cultural China–Brasil Yuan Aiping</strong> e da
               <strong>Escola Chinesa Internacional</strong>, da qual é diretora-geral.
             </p>
-            <p>
-              Graduada em Língua e Literatura Inglesa pela Hebei Normal University, lecionou inglês na China
-              durante 13 anos. No Brasil, aprofundou seus estudos de língua portuguesa na Universidade Federal
-              do Rio de Janeiro (UFRJ) e na Universidade do Estado do Rio de Janeiro (UERJ), obtendo, em 2001,
-              certificação de proficiência em português para estrangeiros. Também atuou como professora de
-              chinês na UniverCidade, no Rio de Janeiro.
-            </p>
-            <p>
-              Em 2004, fundou o Centro Cultural China–Brasil Yuan Aiping, cuja trajetória chegou a reunir cinco
-              unidades, incluindo polos em Pequim e Xangai.
-            </p>
-            <p>
-              Por meio do ensino do mandarim a brasileiros e do português a chineses, além da elaboração de
-              materiais didáticos e da realização de atividades culturais, tem contribuído para fortalecer o
-              diálogo entre os dois países.
-            </p>
-            <p>
-              Sua produção editorial inclui coleções pioneiras voltadas ao ensino do chinês no Brasil e do
-              português brasileiro na China, materiais para diferentes níveis de aprendizagem e obras de
-              comunicação prática para viagens e negócios.
-            </p>
           </div>
         </div>
+      </div>
+
+      <!-- Biografia detalhada em largura ampla abaixo da foto e apresentação breve -->
+      <div class="perfil-yuan__bio">
+        <p>
+          Graduada em Língua e Literatura Inglesa pela Hebei Normal University, lecionou inglês na China
+          durante 13 anos. No Brasil, aprofundou seus estudos de língua portuguesa na Universidade Federal
+          do Rio de Janeiro (UFRJ) e na Universidade do Estado do Rio de Janeiro (UERJ), obtendo, em 2001,
+          certificação de proficiência em português para estrangeiros. Também atuou como professora de
+          chinês na UniverCidade, no Rio de Janeiro.
+        </p>
+        <p>
+          Em 2004, fundou o Centro Cultural China–Brasil Yuan Aiping, cuja trajetória chegou a reunir cinco
+          unidades, incluindo polos em Pequim e Xangai.
+        </p>
+        <p>
+          Por meio do ensino do mandarim a brasileiros e do português a chineses, além da elaboração de
+          materiais didáticos e da realização de atividades culturais, tem contribuído para fortalecer o
+          diálogo entre os dois países.
+        </p>
+        <p>
+          Sua produção editorial inclui coleções pioneiras voltadas ao ensino do chinês no Brasil e do
+          português brasileiro na China, materiais para diferentes níveis de aprendizagem e obras de
+          comunicação prática para viagens e negócios.
+        </p>
       </div>
 
       <!-- Números da trajetória -->
@@ -285,12 +291,12 @@ useHead({
   // ---------------------------------------------------------------- Apresentação
   & &__intro {
     display: grid;
-    gap: $space-12;
+    gap: $space-10;
 
     @include respond-to(lg) {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: $space-16;
-      align-items: start;
+      gap: $space-12;
+      align-items: center;
     }
   }
 
@@ -302,8 +308,6 @@ useHead({
     padding: 0 $space-4 $space-6 0;
 
     @include respond-to(lg) {
-      position: sticky;
-      top: $space-24;
       margin: 0;
     }
   }
@@ -471,6 +475,25 @@ useHead({
     line-height: 1.5;
   }
 
+  & &__bio {
+    display: grid;
+    gap: $space-5 $space-10;
+    margin-top: $space-10;
+    padding-top: $space-8;
+    border-top: $border-subtle;
+
+    @include respond-to(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    p {
+      max-width: none;
+      color: $color-muted-text;
+      font-size: $font-size-body-md;
+      line-height: 1.75;
+    }
+  }
+
   // ---------------------------------------------------------------- Números
   & &__facts {
     display: grid;
@@ -614,15 +637,15 @@ useHead({
   & &__year {
     color: $gold-500;
     font-family: $font-display;
-    font-size: $font-size-heading-md;
+    font-size: 1.45rem;
     font-weight: $weight-semibold;
     line-height: 1.2;
   }
 
   & &__milestone-text {
     max-width: none;
-    color: rgba($white, 0.82);
-    font-size: $font-size-body-sm;
+    color: rgba($white, 0.88);
+    font-size: $font-size-body-md;
     line-height: 1.65;
 
     cite {
@@ -653,7 +676,7 @@ useHead({
     p {
       max-width: none;
       color: $color-muted-text;
-      font-size: $font-size-body-sm;
+      font-size: $font-size-body-md;
       line-height: 1.6;
     }
   }

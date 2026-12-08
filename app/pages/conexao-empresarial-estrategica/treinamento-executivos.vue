@@ -31,7 +31,7 @@ definePageMeta({
 
 const seoTitle = 'Treinamento In Company para Executivos: Mandarim e Português para Chineses'
 const seoDescription =
-  'Treinamento in company para executivos: mandarim e cultura de negócios chinesa para empresas brasileiras e português para executivos de empresas chinesas no Brasil. Mais de 20 anos de experiência.'
+  'Treinamento In Company para Executivos: cursos de mandarim, português do Brasil e treinamento intercultural voltado ao ambiente empresarial para empresas brasileiras e chinesas.'
 
 useSeoMeta({
   title: seoTitle,
@@ -137,7 +137,7 @@ const benefits: IconItem[] = [
   },
   {
     title: 'Material de autoria própria',
-    description: 'Coleção de 20 livros desenvolvidos pela instituição, com materiais digitais de apoio.',
+    description: 'Mais de 20 obras publicadas pela instituição, com materiais digitais de apoio.',
     icon: icons.book,
     link: { to: booksRoute, label: 'Conheça o material didático' },
   },
@@ -211,27 +211,20 @@ const methodSteps: MethodStep[] = [
   },
 ]
 
+// Seleção enxuta de instituições representativas.
+// PENDENTE ANTES DA PUBLICAÇÃO: confirmar autorização de uso de marca e seleção final,
+// e adicionar os arquivos de logo de Petrobras e Kerui em public/parceiros/.
 const brazilianLogos: PartnerLogo[] = [
   { name: 'Vale', src: '/parceiros/logo_vale.png' },
-  { name: 'Itaú', src: '/parceiros/logo_itau.png' },
-  { name: 'Bradesco', src: '/parceiros/logo_bradesco.png' },
   { name: 'Eletrobras', src: '/parceiros/logo_eletrobras.png' },
   { name: 'Furnas', src: '/parceiros/logo_furnas.png' },
-  { name: 'EPE – Empresa de Pesquisa Energética', src: '/parceiros/logo_epe.png' },
-  { name: 'globo.com', src: '/parceiros/logo_globocom.png' },
-  { name: 'H.Stern', src: '/parceiros/logo_hstern.png' },
-  { name: 'MetrôRio', src: '/parceiros/logo_metrorio.png' },
-  { name: 'Amsterdam Sauer', src: '/parceiros/logo_amsterdam_sauer.png' },
-  { name: 'All Nations', src: '/parceiros/logo_allnations.png' },
-  { name: 'Ibmec', src: '/parceiros/logo_ibemec.png' },
-  { name: 'IBMR – Centro Universitário', src: '/parceiros/logo_ibmr.png' },
   { name: 'Prefeitura do Rio de Janeiro', src: '/parceiros/logo_prefeiturario.png' },
+  { name: 'Rede Globo', src: '/parceiros/logo_globocom.png' },
+  { name: 'MetrôRio', src: '/parceiros/logo_metrorio.png' },
 ]
 
 const chineseLogos: PartnerLogo[] = [
-  { name: 'Huawei', src: '/parceiros/logo_huawei.png' },
-  { name: 'ZTE', src: '/parceiros/logo_zte.png' },
-  { name: 'State Grid Corporation of China', src: '/parceiros/logo_stategrid.png' },
+  { name: 'State Grid', src: '/parceiros/logo_stategrid.png' },
 ]
 
 // As respostas também alimentam o JSON-LD (FAQPage): o texto visível e o estruturado precisam ser iguais.
@@ -270,7 +263,7 @@ const faqItems: FaqItem[] = [
   {
     question: 'Qual material didático é usado no treinamento?',
     answer:
-      'Usamos a coleção de autoria própria do Centro Cultural China-Brasil, com 20 livros didáticos e materiais digitais de apoio, que inclui títulos de mandarim para falantes de português e de português do Brasil para chineses. O material pode ser conhecido em detalhes na página Livros e Publicações do site.',
+      'Usamos a coleção de autoria própria do Centro Cultural China-Brasil, com mais de 20 obras publicadas e materiais digitais de apoio, que inclui títulos de mandarim para falantes de português e de português do Brasil para chineses. O material pode ser conhecido em detalhes na página Livros e Publicações do site.',
   },
   {
     question: 'Como contratar o treinamento in company para executivos?',
@@ -372,7 +365,7 @@ useHead({
         Conectando negócios entre Brasil e China por meio da língua e da cultura
       </h2>
       <p class="page-section__lead">
-        Preparamos líderes e equipes de empresas brasileiras e chinesas para se comunicarem com confiança, compreenderem diferenças culturais e atuarem com mais eficácia em ambientes de negócios internacionais.
+        Nossa atuação abrange o ensino de mandarim, português do Brasil e treinamento intercultural voltado ao ambiente empresarial, preparando líderes e equipes de empresas brasileiras e chinesas para se comunicarem com segurança e atuarem com mais eficácia nos negócios internacionais.
       </p>
 
       <div class="intro-actions">
@@ -401,8 +394,8 @@ useHead({
         </li>
         <li class="metrics-banner__item">
           <NuxtLink :to="booksRoute" class="metrics-banner__link">
-            <span class="metrics-banner__number">20 livros</span>
-            <span class="metrics-banner__text">didáticos de autoria própria</span>
+            <span class="metrics-banner__number">20+</span>
+            <span class="metrics-banner__text">Mais de 20 obras publicadas</span>
           </NuxtLink>
         </li>
         <li class="metrics-banner__item">
@@ -524,7 +517,7 @@ useHead({
             Material didático <mark class="materials__highlight">de autoria própria</mark>
           </h3>
           <p>
-            Nossa instituição desenvolveu 20 livros didáticos próprios, concebidos a partir da experiência
+            Nossa instituição conta com mais de 20 obras publicadas, concebidas a partir da experiência
             no ensino de idiomas e das necessidades reais de alunos e profissionais que atuam entre Brasil e
             China. A coleção é complementada por materiais digitais de apoio.
           </p>
@@ -560,7 +553,7 @@ useHead({
 
     <!-- 6. Autoridade -->
     <section class="page-section" aria-labelledby="trust-title">
-      <p class="text-caption">Quem confia no nosso trabalho</p>
+      <p class="text-caption">Trajetória institucional</p>
       <h2 id="trust-title">Empresas e instituições que fazem parte da nossa trajetória</h2>
       <p class="page-section__lead">
         Ao longo de mais de duas décadas, tivemos a oportunidade de contribuir para a formação linguística e intercultural de profissionais de empresas e instituições de referência no Brasil e na China. Conheça algumas das organizações presentes em nossa trajetória.

@@ -22,10 +22,11 @@ export const contactSchema = z.object({
     .email('Informe um e-mail válido.')
     .max(160, 'O e-mail deve ter no máximo 160 caracteres.'),
   company: z
-    .string({ required_error: 'Informe o nome da empresa.' })
+    .string()
     .trim()
-    .min(2, 'O nome da empresa deve ter pelo menos 2 caracteres.')
-    .max(120, 'O nome da empresa deve ter no máximo 120 caracteres.'),
+    .max(120, 'O nome da empresa deve ter no máximo 120 caracteres.')
+    .optional()
+    .or(z.literal('')),
   message: z
     .string({ required_error: 'Escreva sua mensagem.' })
     .trim()

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
-import { WHATSAPP_PHONE, WHATSAPP_URL } from '~/utils/contact'
+import { CONTACT_EMAIL, WHATSAPP_PHONE, WHATSAPP_URL } from '~/utils/contact'
 
 definePageMeta({
   layout: 'sections',
@@ -86,8 +86,32 @@ const onSubmit = handleSubmit(async (values) => {
           <span class="contact__eyebrow">Fale conosco</span>
           <h2 class="contact__heading">Vamos conversar sobre o seu próximo passo entre China e Brasil.</h2>
           <p class="contact__text">
-            Entre em contato conosco pelo nosso WhatsApp, pelo e-mail <a href="mailto:contato@chinabrasil.com">contato@chinabrasil.com</a> ou envie-nos uma mensagem preenchendo o formulário de contato nessa página.
+            Entre em contato conosco pelo nosso WhatsApp, por e-mail ou envie-nos uma mensagem preenchendo o formulário desta página.
           </p>
+
+          <div class="contact__channel">
+            <h3 class="contact__channel-title">E-mail institucional</h3>
+            <a
+              class="contact__email-link"
+              :href="`mailto:${CONTACT_EMAIL}`"
+              data-cy="contact-email-link"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              {{ CONTACT_EMAIL }}
+            </a>
+          </div>
 
           <div class="contact__whatsapp">
             <h3 class="contact__whatsapp-title">Entre em contato pelo nosso WhatsApp</h3>
@@ -167,7 +191,9 @@ const onSubmit = handleSubmit(async (values) => {
             </div>
 
             <div class="field field--full">
-              <label class="field__label" for="contact-company">Empresa</label>
+              <label class="field__label" for="contact-company">
+                Empresa <span class="field__optional">(opcional)</span>
+              </label>
               <input
                 id="contact-company"
                 v-model="company"
@@ -293,6 +319,48 @@ const onSubmit = handleSubmit(async (values) => {
     line-height: 1.6;
   }
 
+  &__channel {
+    margin-top: $space-6;
+    padding: $space-5 $space-6;
+    background-color: $white;
+    border: $border-subtle;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-soft;
+  }
+
+  &__channel-title {
+    margin-bottom: $space-2;
+    color: $color-heading-text;
+    font-family: $font-display;
+    font-size: $font-size-body-lg;
+    line-height: 1.3;
+  }
+
+  &__email-link {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-3;
+    color: $color-primary-action;
+    font-size: $font-size-body-lg;
+    font-weight: $weight-semibold;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    word-break: break-word;
+
+    @include focus-ring;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-primary-action-hover;
+    }
+
+    svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+  }
+
   &__whatsapp {
     margin-top: $space-6;
     padding: $space-6;
@@ -414,9 +482,14 @@ const onSubmit = handleSubmit(async (values) => {
   }
 
   &__label {
-    color: $color-body-text;
+    color: $color-heading-text;
     font-size: $font-size-body-sm;
-    font-weight: $weight-medium;
+    font-weight: $weight-semibold;
+  }
+
+  &__optional {
+    color: $color-muted-text;
+    font-weight: $weight-regular;
   }
 
   &__control {
@@ -424,7 +497,7 @@ const onSubmit = handleSubmit(async (values) => {
     padding: $space-3 0;
     background-color: transparent;
     border: none;
-    border-bottom: 1px solid $border;
+    border-bottom: 1.5px solid rgba($text, 0.32);
     border-radius: 0;
     color: $color-body-text;
     font-family: $font-body;
@@ -432,7 +505,7 @@ const onSubmit = handleSubmit(async (values) => {
     transition: border-color $duration-normal $easing-brand;
 
     &:hover {
-      border-bottom-color: $text-light;
+      border-bottom-color: $color-muted-text;
     }
 
     &:focus,
@@ -459,7 +532,7 @@ const onSubmit = handleSubmit(async (values) => {
     }
 
     &--placeholder {
-      color: $text-light;
+      color: $color-muted-text;
     }
 
     &--textarea {
@@ -492,7 +565,7 @@ const onSubmit = handleSubmit(async (values) => {
 
   &__count {
     flex-shrink: 0;
-    color: $text-light;
+    color: $color-muted-text;
     font-size: $font-size-caption;
     font-variant-numeric: tabular-nums;
   }

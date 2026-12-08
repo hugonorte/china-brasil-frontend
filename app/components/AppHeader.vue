@@ -129,23 +129,33 @@ onUnmounted(() => {
   box-shadow: $shadow-soft;
 
   &__bar {
-    @include container;
+    @include container(1400px);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: $space-4;
     min-height: 108px;
     padding-block: $space-4;
+
+    @include respond-to(xl) {
+      gap: $space-6;
+    }
   }
 
   &__logo {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     height: 100%;
   }
 
   &__logo-img {
-    height: 76px;
+    height: 64px;
     width: auto;
+
+    @include respond-to(xl) {
+      height: 76px;
+    }
   }
 
   &__toggle {
@@ -162,7 +172,7 @@ onUnmounted(() => {
 
     @include focus-ring;
 
-    @include respond-to(md) {
+    @include respond-to(lg) {
       display: none;
     }
   }
@@ -170,7 +180,7 @@ onUnmounted(() => {
   &__desktop-nav {
     display: none;
 
-    @include respond-to(md) {
+    @include respond-to(lg) {
       display: block;
     }
   }
@@ -178,13 +188,18 @@ onUnmounted(() => {
   &__desktop-nav-list {
     display: flex;
     align-items: center;
-    gap: $space-8;
+    gap: $space-4;
+
+    @include respond-to(xl) {
+      gap: $space-6;
+    }
   }
 
   &__desktop-nav-link {
-    font-size: $font-size-body-sm;
+    font-size: $font-size-body-lg;
     font-weight: $weight-medium;
     color: $color-body-text;
+    white-space: nowrap;
 
     @include focus-ring;
 
@@ -245,7 +260,7 @@ onUnmounted(() => {
     background-color: rgba($red-950, 0.5);
     z-index: 101;
 
-    @include respond-to(md) {
+    @include respond-to(lg) {
       display: none;
     }
   }
@@ -270,7 +285,7 @@ onUnmounted(() => {
       transition: none;
     }
 
-    @include respond-to(md) {
+    @include respond-to(lg) {
       display: none;
     }
   }

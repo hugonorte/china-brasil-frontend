@@ -29,6 +29,8 @@ const icons = {
   ship: '<path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/>',
   printer:
     '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',
+  globe:
+    '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
   target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
   eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
   heart:
@@ -45,14 +47,14 @@ const featuredServices: FeaturedService[] = [
   {
     title: 'Ensino de idiomas',
     description:
-      'Programas de aprendizagem de mandarim e português, com soluções In Companyy para estudantes e empresas.',
+      'Programas de aprendizagem de mandarim e português do Brasil, com soluções In Company para estudantes e empresas.',
     icon: icons.languages,
-    link: { to: '/contato', label: 'Fale conosco' },
+    link: { to: '/conexao-empresarial-estrategica/treinamento-executivos', label: 'Conheça o treinamento' },
   },
   {
     title: 'Materiais didáticos',
     description:
-      'Livros e recursos desenvolvidos para apoiar uma aprendizagem prática e consistente.',
+      'Mais de 20 obras publicadas e recursos desenvolvidos para apoiar uma aprendizagem prática e consistente.',
     icon: icons.book,
     link: { to: '/livros-e-publicacoes', label: 'Conheça os livros' },
   },
@@ -63,21 +65,16 @@ const featuredServices: FeaturedService[] = [
     icon: icons.handshake,
     link: { to: '/conexao-empresarial-estrategica/consultoria', label: 'Conheça a consultoria' },
   },
+  {
+    title: 'Intercâmbio Cultural',
+    description:
+      'Projetos de aproximação cultural, educacional e institucional para fortalecer o diálogo entre Brasil e China.',
+    icon: icons.globe,
+    link: { to: '/intercambio-cultural', label: 'Conheça o intercâmbio' },
+  },
 ]
 
 const otherServices: IconItem[] = [
-  {
-    title: 'Aulas de mandarim para brasileiros',
-    description:
-      'Cursos pensados para quem fala português, do primeiro contato com os tons até a conversa do dia a dia e o vocabulário de negócios. Uma forma eficiente de abrir portas na China, seja para trabalhar, estudar ou viajar.',
-    icon: icons.languages,
-  },
-  {
-    title: 'Português do Brasil para chineses',
-    description:
-      'Preparamos chineses para viver, estudar e trabalhar no Brasil, com atenção especial às expressões, aos costumes e ao jeito brasileiro de se comunicar.',
-    icon: icons.book,
-  },
   {
     title: 'Tradução e interpretação',
     description:
@@ -124,7 +121,7 @@ const highlights = [
   },
   {
     title: 'Material didático exclusivo',
-    description: 'Coleção própria com 14 livros e 5 CDs, criada especialmente para quem fala português.',
+    description: 'Mais de 20 obras publicadas, criadas especialmente para quem fala português e para chineses no Brasil.',
   },
   {
     title: 'Mandarim para crianças',
@@ -260,6 +257,7 @@ useHead({
     </section>
 
     <!-- 2. Números -->
+    <!-- PENDENTE ANTES DA PUBLICAÇÃO: confirmar se as 2 filiais na China referem-se à estrutura atual ou à trajetória histórica. -->
     <section aria-label="Nossa trajetória em números">
       <ul class="metrics-banner">
         <li class="metrics-banner__item">
@@ -267,12 +265,12 @@ useHead({
           <span class="metrics-banner__text">Ano de fundação</span>
         </li>
         <li class="metrics-banner__item">
-          <span class="metrics-banner__number">14</span>
-          <span class="metrics-banner__text">Livros didáticos próprios</span>
+          <span class="metrics-banner__number">20+</span>
+          <span class="metrics-banner__text">Mais de 20 obras publicadas</span>
         </li>
         <li class="metrics-banner__item">
           <span class="metrics-banner__number">02</span>
-          <span class="metrics-banner__text">Filiais na China</span>
+          <span class="metrics-banner__text">Polos na trajetória na China (Pequim e Xangai)</span>
         </li>
       </ul>
     </section>
@@ -333,10 +331,9 @@ useHead({
     <!-- 4. Serviços -->
     <section class="page-section" aria-labelledby="services-title">
       <p class="text-caption">Áreas de atuação</p>
-      <h2 id="services-title">Facilitamos os seus negócios com a China</h2>
+      <h2 id="services-title">Nossas áreas de atuação</h2>
       <p class="page-section__lead">
-        Nosso foco é ajudar empresas brasileiras a encontrar, negociar e manter parcerias sólidas com
-        empresas chinesas.
+        Conectamos o Brasil e a China por meio da educação, da cultura e da cooperação empresarial.
       </p>
 
       <ul class="featured-services">
@@ -399,7 +396,7 @@ useHead({
 
     <!-- 8. CTA -->
     <section class="cta-section" aria-labelledby="cta-title">
-      <h2 id="cta-title">Comece hoje a sua ponte com a China</h2>
+      <h2 id="cta-title">Construa sua ponte entre o Brasil e a China.</h2>
       <p>
         Seja para aprender mandarim, preparar um intercâmbio ou fazer negócios com empresas chinesas,
         nossa equipe está pronta para entender o seu objetivo e indicar o melhor caminho.
@@ -446,8 +443,8 @@ useHead({
   display: grid;
   gap: $space-6;
 
-  @include respond-to(lg) {
-    grid-template-columns: repeat(3, 1fr);
+  @include respond-to(md) {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   &__item {

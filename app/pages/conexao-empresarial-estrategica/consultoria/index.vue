@@ -260,14 +260,16 @@ useHead({
 
       <!-- 5. Assessoria e intercâmbio: experiência comprovada -->
       <section class="page-section experience" aria-labelledby="cases-title">
-        <p class="text-caption">Experiência</p>
-        <h2 id="cases-title">Assessoria e Intercâmbio China–Brasil</h2>
         <div class="experience__intro">
-          <p class="page-section__lead experience__lead">
-            O Centro Cultural China–Brasil Yuan Aiping (CCCB) oferece serviços de assessoria, consultoria e
-            intermediação nas áreas cultural, institucional, educacional e empresarial, promovendo a cooperação e
-            fortalecendo as relações entre o Brasil e a China.
-          </p>
+          <div class="experience__intro-text">
+            <p class="text-caption">Experiência</p>
+            <h2 id="cases-title" class="experience__heading">Assessoria e Intercâmbio China–Brasil</h2>
+            <p class="page-section__lead experience__lead">
+              O Centro Cultural China–Brasil Yuan Aiping (CCCB) oferece serviços de assessoria, consultoria e
+              intermediação nas áreas cultural, institucional, educacional e empresarial, promovendo a cooperação e
+              fortalecendo as relações entre o Brasil e a China.
+            </p>
+          </div>
 
           <!-- Registro histórico: a legenda data o evento para não sugerir parceria institucional vigente. -->
           <figure class="experience__figure">
@@ -414,19 +416,31 @@ useHead({
 }
 
 .experience {
-  // Texto à esquerda e foto reduzida (~40% da largura) à direita.
+  // Título e introdução à esquerda e fotografia histórica à direita, alinhados verticalmente.
   &__intro {
     display: grid;
     gap: $space-8;
     margin-bottom: $space-10;
 
     @include respond-to(md) {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      align-items: start;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: center;
+      gap: $space-10;
     }
   }
 
+  &__intro-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  & &__heading {
+    margin-top: $space-2;
+    margin-bottom: $space-4;
+  }
+
   & &__lead {
+    max-width: none;
     margin-bottom: 0;
   }
 

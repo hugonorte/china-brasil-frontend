@@ -151,7 +151,7 @@ useHead({
             <figcaption>
               <strong>Yuan Aiping</strong>
               <span>
-                Fundadora do Centro Cultural, autora de 20 livros didáticos e eleita pelo governo chinês uma
+                Fundadora do Centro Cultural, autora de mais de 20 obras publicadas e eleita pelo governo chinês uma
                 das melhores professoras de mandarim do mundo.
               </span>
             </figcaption>

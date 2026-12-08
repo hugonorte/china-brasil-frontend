@@ -48,6 +48,8 @@ export interface Livro {
   autora: string | null
   /** Ex.: "165 X 240 mm" */
   tamanho: string | null
+  /** Preço exibido no catálogo quando confirmado (ex.: "R$ 155,00"). */
+  preco?: string | null
   image_path: string
 }
 
