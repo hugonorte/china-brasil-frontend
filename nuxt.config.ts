@@ -3,6 +3,14 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
+  app: {
+    head: {
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+      ],
+    },
+  },
+
   // SCSS é o padrão do projeto (mobile-first, tokens em app/assets/scss).
   // Tailwind só deve ser adicionado pontualmente, quando explicitamente pedido.
   css: ['~/assets/scss/main.scss'],
