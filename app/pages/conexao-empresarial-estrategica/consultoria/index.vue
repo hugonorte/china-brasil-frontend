@@ -2,7 +2,6 @@
 import type {
   FaqItem,
   MethodStep,
-  PartnerLogo,
   TeamMember,
   Testimonial,
 } from '~/types/content'
@@ -60,26 +59,6 @@ const teamMembers: TeamMember[] = []
 
 // CONTEÚDO PENDENTE: depoimentos autorizados, sempre com nome, cargo e empresa.
 const testimonials: Testimonial[] = []
-
-const partnerLogos: PartnerLogo[] = [
-  { name: 'All Nations', src: '/parceiros/logo_allnations.png' },
-  { name: 'Amsterdam Sauer', src: '/parceiros/logo_amsterdam_sauer.png' },
-  { name: 'Bradesco', src: '/parceiros/logo_bradesco.png' },
-  { name: 'Eletrobras', src: '/parceiros/logo_eletrobras.png' },
-  { name: 'EPE – Empresa de Pesquisa Energética', src: '/parceiros/logo_epe.png' },
-  { name: 'Furnas', src: '/parceiros/logo_furnas.png' },
-  { name: 'globo.com', src: '/parceiros/logo_globocom.png' },
-  { name: 'H.Stern', src: '/parceiros/logo_hstern.png' },
-  { name: 'Huawei', src: '/parceiros/logo_huawei.png' },
-  { name: 'Ibmec', src: '/parceiros/logo_ibemec.png' },
-  { name: 'IBMR – Centro Universitário', src: '/parceiros/logo_ibmr.png' },
-  { name: 'Itaú', src: '/parceiros/logo_itau.png' },
-  { name: 'MetrôRio', src: '/parceiros/logo_metrorio.png' },
-  { name: 'Prefeitura do Rio de Janeiro', src: '/parceiros/logo_prefeiturario.png' },
-  { name: 'State Grid Corporation of China', src: '/parceiros/logo_stategrid.png' },
-  { name: 'Vale', src: '/parceiros/logo_vale.png' },
-  { name: 'ZTE', src: '/parceiros/logo_zte.png' },
-]
 
 // As respostas também alimentam o JSON-LD (FAQPage): o texto visível e o estruturado precisam ser iguais.
 const faqItems: FaqItem[] = [
@@ -303,37 +282,21 @@ useHead({
         </p>
       </section>
 
-      <!-- 6. Depoimentos e logos -->
-      <section
-        v-if="testimonials.length || partnerLogos.length || showPendingContent"
-        class="page-section"
-        aria-labelledby="trust-title"
-      >
+      <!-- 6. Experiência em cooperação institucional e empresarial -->
+      <section class="page-section" aria-labelledby="trust-title">
         <p class="text-caption">Credibilidade</p>
-        <h2 id="trust-title">Quem confia no nosso trabalho</h2>
+        <h2 id="trust-title">Experiência em cooperação institucional e empresarial</h2>
         <p class="page-section__lead">
-          A confiança de quem já trabalhou conosco é o melhor indicador do que podemos fazer pela sua
-          empresa.
+          Ao longo de sua trajetória, o Centro Cultural China-Brasil desenvolveu projetos de ensino de mandarim,
+          consultoria empresarial e intercâmbio cultural com empresas e instituições brasileiras e chinesas de
+          diversos setores, tais como All Nations, Amsterdam Sauer, Bradesco, Eletrobras, EPE – Empresa de
+          Pesquisa Energética, Furnas, globo.com, H.Stern, Huawei, Ibmec, IBMR – Centro Universitário, Itaú,
+          MetrôRio, Prefeitura do Rio de Janeiro, State Grid Corporation of China, Vale e ZTE.
         </p>
 
         <div v-if="testimonials.length" class="testimonials-grid">
           <TestimonialCard v-for="item in testimonials" :key="item.name" :testimonial="item" />
         </div>
-        <!-- <ContentPending
-          v-else-if="showPendingContent"
-          title="Depoimentos de clientes (2 a 4)"
-          description="Preencha o array testimonials no <script> desta página. Depoimentos sem identificação não devem ser publicados."
-          :items="[
-            'Texto do depoimento (2 a 4 frases), com autorização por escrito',
-            'Nome, cargo e empresa',
-            'Foto (opcional, mas recomendada)',
-          ]"
-        /> -->
-
-        <h3 v-if="partnerLogos.length" class="page-section__subtitle">
-          Instituições e empresas com quem atuamos
-        </h3>
-        <LogoStrip v-if="partnerLogos.length" :logos="partnerLogos" />
       </section>
 
       <!-- 8. FAQ -->

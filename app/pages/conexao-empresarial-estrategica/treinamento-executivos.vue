@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FaqItem, Livro, MethodStep, PartnerLogo } from '~/types/content'
+import type { FaqItem, Livro, MethodStep } from '~/types/content'
 import { WHATSAPP_URL } from '~/utils/contact'
 import livrosData from '~~/livros.json'
 
@@ -209,22 +209,6 @@ const methodSteps: MethodStep[] = [
     description:
       'Quando chega a hora da negociação, da visita ou da mudança de país, a empresa pode contar também com a nossa consultoria, serviços de interpretação e o apoio da nossa filial em Xangai.',
   },
-]
-
-// Seleção enxuta de instituições representativas.
-// PENDENTE ANTES DA PUBLICAÇÃO: confirmar autorização de uso de marca e seleção final,
-// e adicionar os arquivos de logo de Petrobras e Kerui em public/parceiros/.
-const brazilianLogos: PartnerLogo[] = [
-  { name: 'Vale', src: '/parceiros/logo_vale.png' },
-  { name: 'Eletrobras', src: '/parceiros/logo_eletrobras.png' },
-  { name: 'Furnas', src: '/parceiros/logo_furnas.png' },
-  { name: 'Prefeitura do Rio de Janeiro', src: '/parceiros/logo_prefeiturario.png' },
-  { name: 'TV Globo', src: '/parceiros/logo_globocom.png' },
-  { name: 'MetrôRio', src: '/parceiros/logo_metrorio.png' },
-]
-
-const chineseLogos: PartnerLogo[] = [
-  { name: 'State Grid', src: '/parceiros/logo_stategrid.png' },
 ]
 
 // As respostas também alimentam o JSON-LD (FAQPage): o texto visível e o estruturado precisam ser iguais.
@@ -529,16 +513,13 @@ useHead({
     <!-- 6. Autoridade -->
     <section class="page-section" aria-labelledby="trust-title">
       <p class="text-caption">Trajetória institucional</p>
-      <h2 id="trust-title">Empresas e instituições que fazem parte da nossa trajetória</h2>
+      <h2 id="trust-title">Experiência em cooperação institucional e empresarial</h2>
       <p class="page-section__lead">
-        Ao longo de mais de duas décadas, construímos vínculos de formação linguística e intercultural, cooperação cultural e atuação empresarial com organizações de referência no Brasil e na China. Conheça algumas das instituições presentes em nossa trajetória.
+        Ao longo de sua trajetória, o Centro Cultural China-Brasil desenvolveu projetos de ensino de mandarim,
+        consultoria empresarial e intercâmbio cultural com empresas e instituições brasileiras e chinesas de
+        diversos setores, tais como Vale, Eletrobras, Furnas, Prefeitura do Rio de Janeiro, TV Globo,
+        MetrôRio e State Grid.
       </p>
-
-      <h3 class="page-section__subtitle">Empresas e instituições brasileiras</h3>
-      <LogoStrip :logos="brazilianLogos" />
-
-      <h3 class="page-section__subtitle">Multinacionais chinesas no Brasil</h3>
-      <LogoStrip :logos="chineseLogos" />
 
       <p class="page-section__note">
         Nosso trabalho também é reconhecido do outro lado do mundo: o Centro Cultural foi eleito pelo

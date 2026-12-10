@@ -54,7 +54,7 @@ describe('Consistência institucional — obras publicadas, dados e redação da
     cy.get('.metrics-banner').should('contain.text', '20+')
     cy.get('.metrics-banner').should('contain.text', 'Mais de 20 obras publicadas')
 
-    cy.contains('h2', 'Empresas e instituições que fazem parte da nossa trajetória').should('be.visible')
+    cy.contains('h2', 'Experiência em cooperação institucional e empresarial').should('be.visible')
     cy.get('body').should('not.contain.text', 'Quem confia no nosso trabalho')
   })
 
