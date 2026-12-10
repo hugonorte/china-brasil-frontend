@@ -9,8 +9,18 @@ interface TextPart {
 }
 
 interface Recognition {
-  year: number
+  id: string
+  title: string
+  year?: number
   parts: TextPart[]
+  /** Caminho da imagem do certificado ou da placa (coluna esquerda). */
+  certificateImage: string | null
+  certificateAlt: string
+  certificatePlaceholder: string
+  /** Caminho da fotografia da ocasião correspondente (coluna direita). */
+  photoImage: string | null
+  photoAlt: string
+  photoPlaceholder: string
 }
 
 interface Publication {
@@ -26,53 +36,64 @@ const roles = [
   'Intercâmbio cultural China–Brasil',
 ]
 
-// PENDENTE ANTES DA PUBLICAÇÃO: confirmar se as 5 unidades e os polos em Pequim e Xangai
-// referem-se à estrutura atual ou exclusivamente à trajetória histórica.
-const facts = [
-  { value: '1997', label: 'Chegada ao Rio de Janeiro' },
-  { value: '2004', label: 'Fundação do Centro Cultural China–Brasil' },
-  { value: '20+', label: 'Mais de 20 obras publicadas no Brasil e na China' },
-  { value: '5', label: 'Unidades na trajetória, incluindo Pequim e Xangai' },
-]
-
+// Exibir exclusivamente as 3 homenagens aprovadas.
+// Cada homenagem possui dois arquivos independentes: certificado/placa (esquerda)
+// e foto correspondente da ocasião (direita), com legenda em português como texto HTML abaixo.
+// Deixar `null` nos caminhos de imagem até os arquivos finais serem adicionados em public/img/sobre/.
 const recognitions: Recognition[] = [
   {
-    year: 2015,
-    parts: [{ text: 'Reconhecimento do governo chinês por sua atuação de destaque internacional no ensino de mandarim.' }],
+    id: 'escola-modelo',
+    // Ano a conferir no acervo antes de acrescentar à legenda. A tradução em português é descritiva.
+    // Usar a foto original da professora com a placa e uma foto de detalhe da placa
+    // (ou identificar explicitamente caso se utilize reconstrução digital).
+    title: 'Escola Modelo de Ensino da Língua Chinesa',
+    parts: [
+      {
+        text: 'O Centro Cultural China–Brasil Yuan Aiping recebeu o reconhecimento de Escola Modelo de Ensino da Língua Chinesa (',
+      },
+      { text: '华文教育示范学校', lang: 'zh-Hans' },
+      {
+        text: '), concedido pelo Gabinete de Assuntos dos Chineses no Exterior do Conselho de Estado da República Popular da China.',
+      },
+    ],
+    certificateImage: '/img/sobre/homenagem01_placa.avif',
+    certificateAlt: 'Detalhe da placa Escola Modelo de Ensino da Língua Chinesa',
+    certificatePlaceholder: 'Detalhe da placa (imagem pendente)',
+    photoImage: '/img/sobre/homenagem01.avif',
+    photoAlt: 'Professora Yuan Aiping com a placa Escola Modelo de Ensino da Língua Chinesa',
+    photoPlaceholder: 'Foto original da professora com a placa (imagem pendente)',
   },
   {
+    id: 'cidada-estado-rj-2017',
+    title: 'Título de Cidadã do Estado do Rio de Janeiro — 2017',
     year: 2017,
     parts: [
       {
-        text: 'Título de Cidadã do Estado do Rio de Janeiro, concedido pela Assembleia Legislativa do Estado do Rio de Janeiro (ALERJ).',
+        text: 'Em 2017, a professora Yuan Aiping recebeu o Título de Cidadã do Estado do Rio de Janeiro, concedido pela Assembleia Legislativa do Estado do Rio de Janeiro (ALERJ), por iniciativa do deputado estadual Gustavo Tutuca.',
       },
     ],
+    certificateImage: '/img/sobre/homenagem02_placa.avif',
+    certificateAlt: 'Certificado do Título de Cidadã do Estado do Rio de Janeiro concedido pela ALERJ em 2017',
+    certificatePlaceholder: 'Certificado / diploma (imagem pendente)',
+    photoImage: '/img/sobre/homenagem02.avif',
+    photoAlt: 'Cerimônia de entrega do Título de Cidadã do Estado do Rio de Janeiro na ALERJ em 2017',
+    photoPlaceholder: 'Foto da ocasião (imagem pendente)',
   },
   {
-    year: 2018,
-    parts: [
-      {
-        text: 'Título de Cidadã Honorária do Município do Rio de Janeiro, concedido pela Câmara Municipal do Rio de Janeiro (Decreto Legislativo nº 1.321/2018).',
-      },
-    ],
-  },
-  {
+    id: 'premio-destaque-2023',
+    title: 'Prêmio Destaque — Idiomas Esperanto e Mandarim — 2023',
     year: 2023,
     parts: [
-      { text: 'Homenagem de Destaque no Ensino da Língua Chinesa, concedida pela Câmara Municipal do Rio de Janeiro.' },
+      {
+        text: 'Em 15 de dezembro de 2023, a professora Yuan Aiping foi homenageada pela vereadora Luciana Novaes com o Prêmio Destaque — Idiomas Esperanto e Mandarim, em reconhecimento à sua contribuição para a difusão da língua chinesa, da educação e da cultura no Brasil.',
+      },
     ],
-  },
-  {
-    year: 2025,
-    parts: [
-      { text: 'Homenageada como personalidade de destaque da comunidade chinesa global e incluída no ' },
-      { text: '华人楷模名人堂', lang: 'zh-Hans' },
-      { text: ' (Hall da Fama de Personalidades Chinesas Exemplares). Sua trajetória integra a obra publicada ' },
-      { text: '《楷模的力量·新时代奋斗者》', lang: 'zh-Hans' },
-      { text: ', aqui apresentada em tradução livre como ' },
-      { text: 'A Força do Exemplo: Protagonistas da Nova Era', cite: true },
-      { text: '.' },
-    ],
+    certificateImage: '/img/sobre/homenagem03_placa.avif',
+    certificateAlt: 'Certificado do Prêmio Destaque — Idiomas Esperanto e Mandarim (2023)',
+    certificatePlaceholder: 'Certificado / placa (imagem pendente)',
+    photoImage: '/img/sobre/homenagem03.avif',
+    photoAlt: 'Foto da entrega do Prêmio Destaque — Idiomas Esperanto e Mandarim em dezembro de 2023',
+    photoPlaceholder: 'Foto da ocasião (imagem pendente)',
   },
 ]
 
@@ -130,7 +151,9 @@ const personData = {
     { '@type': 'CollegeOrUniversity', name: 'Universidade do Estado do Rio de Janeiro (UERJ)' },
   ],
   worksFor: { '@id': `${siteUrl}/#organization`, name: 'Centro Cultural China–Brasil Yuan Aiping' },
-  award: recognitions.map((item) => `${item.year} — ${item.parts.map((part) => part.text).join('')}`),
+  award: recognitions.map((item) =>
+    `${item.title}: ${item.parts.map((part) => part.text).join('')}`,
+  ),
 }
 
 useHead({
@@ -200,7 +223,8 @@ useHead({
         </p>
         <p>
           Em 2004, fundou o Centro Cultural China–Brasil Yuan Aiping, cuja trajetória chegou a reunir cinco
-          unidades, incluindo polos em Pequim e Xangai.
+          unidades, incluindo polos em Pequim e Xangai. Atualmente, Xangai é a filial em funcionamento na
+          China; Pequim integra a trajetória histórica da instituição.
         </p>
         <p>
           Por meio do ensino do mandarim a brasileiros e do português a chineses, além da elaboração de
@@ -214,62 +238,129 @@ useHead({
         </p>
       </div>
 
-      <!-- Números da trajetória -->
-      <dl class="perfil-yuan__facts">
-        <div v-for="fact in facts" :key="fact.value" class="perfil-yuan__fact">
-          <dt class="perfil-yuan__fact-label">{{ fact.label }}</dt>
-          <dd class="perfil-yuan__fact-value">{{ fact.value }}</dd>
+      <!-- Reconhecimentos e homenagens (seção própria) -->
+      <section
+        class="perfil-yuan__awards-section"
+        aria-labelledby="perfil-yuan-awards-title"
+        data-cy="perfil-yuan-awards"
+      >
+        <p class="perfil-yuan__eyebrow">Reconhecimentos</p>
+        <h3 id="perfil-yuan-awards-title" class="perfil-yuan__section-title">
+          Reconhecimentos e homenagens
+        </h3>
+
+        <div class="perfil-yuan__awards-list">
+          <article
+            v-for="item in recognitions"
+            :key="item.id"
+            class="award-card"
+            :aria-labelledby="`award-${item.id}-title`"
+            data-cy="award-card"
+          >
+            <header class="award-card__header">
+              <time v-if="item.year" class="award-card__year" :datetime="String(item.year)">
+                {{ item.year }}
+              </time>
+              <h4 :id="`award-${item.id}-title`" class="award-card__title">{{ item.title }}</h4>
+            </header>
+
+            <div class="award-card__media">
+              <div class="award-card__slot">
+                <img
+                  v-if="item.certificateImage"
+                  :src="item.certificateImage"
+                  :alt="item.certificateAlt"
+                  class="award-card__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div v-else class="award-card__placeholder" aria-label="Espaço reservado para certificado ou placa">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                    <circle cx="9" cy="9" r="2" />
+                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                  </svg>
+                  <span>{{ item.certificatePlaceholder }}</span>
+                </div>
+              </div>
+
+              <div class="award-card__slot">
+                <img
+                  v-if="item.photoImage"
+                  :src="item.photoImage"
+                  :alt="item.photoAlt"
+                  class="award-card__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div v-else class="award-card__placeholder" aria-label="Espaço reservado para fotografia da ocasião">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                    <circle cx="9" cy="9" r="2" />
+                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                  </svg>
+                  <span>{{ item.photoPlaceholder }}</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="award-card__caption">
+              <template v-for="(part, index) in item.parts" :key="index">
+                <cite v-if="part.cite">{{ part.text }}</cite>
+                <span v-else-if="part.lang" :lang="part.lang">{{ part.text }}</span>
+                <template v-else>{{ part.text }}</template>
+              </template>
+            </p>
+          </article>
         </div>
-      </dl>
+      </section>
 
-      <!-- Reconhecimentos e publicações -->
-      <div class="perfil-yuan__details">
-        <section class="perfil-yuan__card perfil-yuan__card--awards" aria-labelledby="perfil-yuan-awards-title">
-          <h3 id="perfil-yuan-awards-title" class="perfil-yuan__card-title">Reconhecimentos e homenagens</h3>
-          <ol class="perfil-yuan__timeline">
-            <li v-for="item in recognitions" :key="item.year" class="perfil-yuan__milestone">
-              <time class="perfil-yuan__year" :datetime="String(item.year)">{{ item.year }}</time>
-              <p class="perfil-yuan__milestone-text">
-                <template v-for="(part, index) in item.parts" :key="index">
-                  <cite v-if="part.cite">{{ part.text }}</cite>
-                  <span v-else-if="part.lang" :lang="part.lang">{{ part.text }}</span>
-                  <template v-else>{{ part.text }}</template>
-                </template>
-              </p>
-            </li>
-          </ol>
-        </section>
-
-        <section class="perfil-yuan__card perfil-yuan__card--books" aria-labelledby="perfil-yuan-books-title">
-          <h3 id="perfil-yuan-books-title" class="perfil-yuan__card-title">Publicações e obras selecionadas</h3>
-          <ul class="perfil-yuan__books">
-            <li v-for="book in publications" :key="book.title" class="perfil-yuan__book">
-              <svg
-                class="perfil-yuan__book-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h13" />
-              </svg>
-              <p>
-                <template v-if="book.prefix">{{ `${book.prefix} ` }}</template>
-                <cite class="perfil-yuan__book-title">{{ book.title }}</cite>
-                <template v-if="book.detail"> — {{ book.detail }}</template>
-              </p>
-            </li>
-          </ul>
-          <NuxtLink to="/livros-e-publicacoes" class="perfil-yuan__books-link" data-cy="perfil-yuan-livros-link">
-            Conheça os livros da coleção
-            <span aria-hidden="true">→</span>
-          </NuxtLink>
-        </section>
-      </div>
+      <!-- Publicações e obras selecionadas -->
+      <section class="perfil-yuan__card perfil-yuan__card--books" aria-labelledby="perfil-yuan-books-title">
+        <h3 id="perfil-yuan-books-title" class="perfil-yuan__card-title">Publicações e obras selecionadas</h3>
+        <ul class="perfil-yuan__books">
+          <li v-for="book in publications" :key="book.title" class="perfil-yuan__book">
+            <svg
+              class="perfil-yuan__book-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h13" />
+            </svg>
+            <p>
+              <template v-if="book.prefix">{{ `${book.prefix} ` }}</template>
+              <cite class="perfil-yuan__book-title">{{ book.title }}</cite>
+              <template v-if="book.detail"> — {{ book.detail }}</template>
+            </p>
+          </li>
+        </ul>
+        <NuxtLink to="/livros-e-publicacoes" class="perfil-yuan__books-link" data-cy="perfil-yuan-livros-link">
+          Conheça os livros da coleção
+          <span aria-hidden="true">→</span>
+        </NuxtLink>
+      </section>
     </div>
   </section>
 </template>
@@ -494,92 +585,141 @@ useHead({
     }
   }
 
-  // ---------------------------------------------------------------- Números
-  & &__facts {
+  // ---------------------------------------------------------------- Reconhecimentos e homenagens
+  & &__awards-section {
+    margin-top: $space-16;
+  }
+
+  & &__section-title {
+    margin: 0 0 $space-8;
+    color: $color-heading-text;
+    font-size: $font-size-heading-lg;
+  }
+
+  & &__awards-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin: $space-16 0;
+    gap: $space-8;
+  }
+
+  .award-card {
+    padding: $space-6;
     background-color: $white;
     border: $border-subtle;
-    border-radius: $radius-lg;
+    border-top: 4px solid $color-highlight;
+    border-radius: $radius-xl;
     box-shadow: $shadow-soft;
 
     @include respond-to(md) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  & &__fact {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: $space-2;
-    padding: $space-6 $space-5;
-    border-color: $border;
-    border-style: solid;
-    border-width: 0;
-
-    &:nth-child(odd) {
-      border-right-width: 1px;
+      padding: $space-8;
     }
 
-    &:nth-child(-n + 2) {
-      border-bottom-width: 1px;
+    &__header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: $space-3;
+      margin-bottom: $space-6;
     }
 
-    @include respond-to(md) {
-      padding: $space-8 $space-6;
-      border-width: 0;
+    &__year {
+      display: inline-flex;
+      align-items: center;
+      padding: $space-1 $space-3;
+      border-radius: $radius-pill;
+      background-color: $color-dark-section;
+      color: $gold-500;
+      font-family: $font-display;
+      font-size: $font-size-body-sm;
+      font-weight: $weight-semibold;
+      line-height: 1.2;
+    }
 
-      &:not(:last-child) {
-        border-right-width: 1px;
+    &__title {
+      margin: 0;
+      color: $color-heading-text;
+      font-family: $font-display;
+      font-size: $font-size-heading-md;
+      line-height: 1.3;
+    }
+
+    // Duas imagens independentes: certificado/placa à esquerda, foto da ocasião à direita;
+    // em telas pequenas, empilhadas verticalmente.
+    &__media {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $space-4;
+      margin-bottom: $space-6;
+
+      @include respond-to(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: $space-6;
+      }
+    }
+
+    &__slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: $surface;
+      border-radius: $radius-lg;
+    }
+
+    &__img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    &__placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: $space-3;
+      width: 100%;
+      height: 100%;
+      padding: $space-6;
+      border: 1.5px dashed rgba($text, 0.25);
+      border-radius: $radius-lg;
+      color: $color-muted-text;
+      font-size: $font-size-body-sm;
+      text-align: center;
+
+      svg {
+        width: 36px;
+        height: 36px;
+        color: $gold-700;
+        opacity: 0.75;
+      }
+    }
+
+    &__caption {
+      max-width: none;
+      margin: 0;
+      padding-left: $space-4;
+      border-left: 3px solid $gold-500;
+      color: $color-body-text;
+      font-size: $font-size-body-md;
+      line-height: 1.7;
+
+      [lang='zh-Hans'] {
+        color: $red-900;
+        font-weight: $weight-medium;
       }
     }
   }
 
-  & &__fact-value {
-    color: $red-900;
-    font-family: $font-display;
-    font-size: $font-size-heading-xl;
-    font-weight: $weight-semibold;
-    line-height: 1;
-  }
-
-  & &__fact-label {
-    color: $color-muted-text;
-    font-size: $font-size-body-sm;
-    line-height: 1.45;
-  }
-
-  // ---------------------------------------------------------------- Cards
-  & &__details {
-    display: grid;
-    gap: $space-6;
-
-    @include respond-to(lg) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: $space-8;
-      align-items: start;
-    }
-  }
-
+  // ---------------------------------------------------------------- Publicações
   & &__card {
+    margin-top: $space-12;
     padding: $space-8 $space-6;
     border-radius: $radius-xl;
 
     @include respond-to(md) {
       padding: $space-10;
-    }
-
-    &--awards {
-      background:
-        radial-gradient(circle at 100% 0, rgba($gold-500, 0.16), transparent 45%),
-        $color-dark-section;
-      color: $white;
-
-      .perfil-yuan__card-title {
-        color: $gold-500;
-      }
     }
 
     &--books {
@@ -594,73 +734,14 @@ useHead({
     font-size: $font-size-heading-lg;
   }
 
-  // Linha do tempo
-  & &__timeline {
-    position: relative;
-    display: grid;
-    gap: $space-6;
-
-    &::before {
-      content: '';
-      position: absolute;
-      top: $space-2;
-      bottom: $space-2;
-      left: 5px;
-      width: 1px;
-      background: linear-gradient($gold-500, rgba($gold-500, 0.1));
-    }
-  }
-
-  & &__milestone {
-    position: relative;
-    display: grid;
-    gap: $space-1;
-    padding-left: $space-8;
-
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0.45em;
-      left: 0;
-      width: 11px;
-      height: 11px;
-      border: 2px solid $gold-500;
-      border-radius: 50%;
-      background-color: $color-dark-section;
-    }
-
-    &:last-child::before {
-      background-color: $gold-500;
-    }
-  }
-
-  & &__year {
-    color: $gold-500;
-    font-family: $font-display;
-    font-size: 1.45rem;
-    font-weight: $weight-semibold;
-    line-height: 1.2;
-  }
-
-  & &__milestone-text {
-    max-width: none;
-    color: rgba($white, 0.88);
-    font-size: $font-size-body-md;
-    line-height: 1.65;
-
-    cite {
-      color: $white;
-      font-style: italic;
-    }
-
-    [lang='zh-Hans'] {
-      color: $gold-300;
-    }
-  }
-
   // Publicações
   & &__books {
     display: grid;
+    gap: 0 $space-8;
+
+    @include respond-to(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   & &__book {

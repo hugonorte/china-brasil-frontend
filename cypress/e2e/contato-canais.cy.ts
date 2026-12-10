@@ -12,6 +12,7 @@ describe('Canais de contato, formulário, entrega por assunto e links de compra'
       .should('have.attr', 'href', WHATSAPP_URL)
       .and('have.attr', 'target', '_blank')
       .and('have.attr', 'rel', 'noopener noreferrer')
+      .and('contain.text', `+55 ${WHATSAPP_PHONE}`)
 
     // Rodapé
     cy.get('[data-cy="footer-whatsapp"]')

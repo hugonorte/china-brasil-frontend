@@ -85,13 +85,21 @@ useHead({
     <!-- 1. Introdução: responde diretamente "quais livros vocês publicam" (AEO). -->
     <section class="page-section" aria-labelledby="intro-title">
       <p class="text-caption">Material didático próprio</p>
-      <h2 id="intro-title">Livros para aprender mandarim e português, criados por quem ensina há mais de 20 anos</h2>
+      <h2 id="intro-title">
+        Livros e materiais didáticos desenvolvidos a partir de décadas de experiência no ensino de mandarim e
+        português.
+      </h2>
       <p class="page-section__lead">
-        Os livros do Centro Cultural China-Brasil reúnem a coleção da professora <strong>Yuan Aiping</strong>,
-        criada a partir da experiência real de sala de aula. São cursos de <strong>mandarim para brasileiros</strong>
-        do nível básico ao avançado, livros de exercícios, cadernos de caligrafia, kits completos, material
-        infantil, mandarim para negócios e cursos de <strong>português do Brasil para chineses</strong>.
+        Conheça a coleção de livros e materiais didáticos da professora <strong>Yuan Aiping</strong>,
+        desenvolvida com base em sua ampla experiência no ensino de idiomas e na comunicação intercultural
+        entre Brasil e China. A coleção reúne cursos de <strong>mandarim para brasileiros</strong>, do nível
+        básico ao avançado, livros de exercícios, cadernos de caligrafia, materiais infantis, mandarim para
+        negócios e viagens, além de livros de <strong>português do Brasil para chineses</strong>.
       </p>
+      <a :href="bookstoreUrl" class="page-section__cta" target="_blank" rel="noopener">
+        Acesse nossa livraria virtual
+        <span class="sr-only">(abre em nova aba)</span>
+      </a>
     </section>
 
     <!-- 2. Catálogo organizado por coleção e nível -->
@@ -141,6 +149,9 @@ useHead({
         orçamento à aprovação das provas, e mantemos você informado em português em cada etapa, para que o
         projeto chegue às suas mãos como foi planejado.
       </p>
+      <NuxtLink to="/contato?assunto=producao-grafica-china" class="page-section__cta-subtle">
+        Solicite um orçamento para produção gráfica
+      </NuxtLink>
     </section>
 
     <!-- 4. CTA -->
@@ -177,6 +188,38 @@ useHead({
     margin-bottom: $space-4;
     font-size: $font-size-body-lg;
     color: $color-muted-text;
+  }
+
+  &__cta {
+    @include button-primary;
+    margin-top: $space-4;
+    white-space: normal;
+  }
+
+  &__cta-subtle {
+    display: inline-flex;
+    align-items: center;
+    margin-top: $space-4;
+    padding: $space-3 $space-6;
+    border: 1.5px solid $color-primary-action;
+    border-radius: $radius-pill;
+    color: $color-primary-action;
+    font-size: $font-size-body-sm;
+    font-weight: $weight-semibold;
+    text-decoration: none;
+    transition: background-color $duration-normal $easing-brand, color $duration-normal $easing-brand;
+
+    @include focus-ring;
+
+    &:hover,
+    &:focus-visible {
+      background-color: $color-primary-action;
+      color: $white;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 }
 

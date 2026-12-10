@@ -90,7 +90,7 @@ const tracks: Track[] = [
   {
     id: 'trilha-mandarim',
     audience: 'Para empresas brasileiras',
-    title: 'Mandarim e cultura de negócios chinesa para executivos brasileiros',
+    title: 'Treinamento In Company: mandarim para executivos brasileiros',
     description:
       'Reuniões, apresentações, negociações, etiqueta empresarial e preparação para viagens e missões profissionais à China.',
     points: [
@@ -104,7 +104,7 @@ const tracks: Track[] = [
   {
     id: 'trilha-portugues',
     audience: 'Para empresas chinesas no Brasil',
-    title: 'Português e cultura de negócios brasileira para executivos chineses',
+    title: 'Treinamento In Company: português do Brasil para executivos chineses',
     description:
       'Comunicação com equipes locais, clientes, fornecedores e órgãos públicos; liderança intercultural e integração ao ambiente de negócios brasileiro.',
     points: [
@@ -207,7 +207,7 @@ const methodSteps: MethodStep[] = [
   {
     title: 'Da sala de aula para a prática',
     description:
-      'Quando chega a hora da negociação, da visita ou da mudança de país, a empresa pode contar também com a nossa consultoria, com intérpretes e com o apoio das nossas filiais em Pequim e Xangai.',
+      'Quando chega a hora da negociação, da visita ou da mudança de país, a empresa pode contar também com a nossa consultoria, serviços de interpretação e o apoio da nossa filial em Xangai.',
   },
 ]
 
@@ -219,7 +219,7 @@ const brazilianLogos: PartnerLogo[] = [
   { name: 'Eletrobras', src: '/parceiros/logo_eletrobras.png' },
   { name: 'Furnas', src: '/parceiros/logo_furnas.png' },
   { name: 'Prefeitura do Rio de Janeiro', src: '/parceiros/logo_prefeiturario.png' },
-  { name: 'Rede Globo', src: '/parceiros/logo_globocom.png' },
+  { name: 'TV Globo', src: '/parceiros/logo_globocom.png' },
   { name: 'MetrôRio', src: '/parceiros/logo_metrorio.png' },
 ]
 
@@ -228,47 +228,22 @@ const chineseLogos: PartnerLogo[] = [
 ]
 
 // As respostas também alimentam o JSON-LD (FAQPage): o texto visível e o estruturado precisam ser iguais.
-// Respostas começam pela resposta direta (AEO), depois trazem o contexto.
 const faqItems: FaqItem[] = [
   {
-    question: 'O que é um treinamento in company para executivos?',
+    question: 'Quais idiomas são oferecidos?',
     answer:
-      'É um programa de idioma e cultura de negócios realizado dentro da própria empresa, planejado para os executivos e lideranças que lidam com outro país. No Centro Cultural China-Brasil Yuan Aiping, ele tem duas trilhas: mandarim e cultura chinesa para executivos brasileiros, e português e cultura brasileira para executivos chineses que trabalham no Brasil. São mais de 20 anos de experiência nesse tipo de treinamento.',
+      'Mandarim para profissionais brasileiros e português do Brasil para profissionais chineses, com foco na comunicação empresarial e intercultural.',
   },
   {
-    question: 'O treinamento atende empresas brasileiras e empresas chinesas?',
+    question: 'É possível personalizar o treinamento?',
     answer:
-      'Sim. Empresas brasileiras que fazem negócios com a China preparam seus executivos em mandarim e na cultura empresarial chinesa. Empresas chinesas instaladas no Brasil capacitam seus executivos em português do Brasil e na cultura de trabalho brasileira. Os dois programas seguem o mesmo método, adaptado a cada público.',
+      'O programa é definido de acordo com o perfil dos participantes e os objetivos da empresa.',
   },
   {
-    question: 'Por que um executivo brasileiro deveria aprender mandarim?',
+    question: 'Como solicitar uma proposta?',
     answer:
-      'Porque a China é o maior parceiro comercial do Brasil e, nas relações com empresas chinesas, a confiança pesa tanto quanto o preço. Executivos que entendem o idioma e a cultura chinesa negociam melhor, evitam mal-entendidos e constroem relações mais sólidas. Mesmo um conhecimento básico de mandarim é recebido pelos chineses como um sinal claro de respeito e comprometimento.',
-  },
-  {
-    question: 'Como funciona o curso de português para executivos chineses no Brasil?',
-    answer:
-      'O curso é realizado na empresa, com foco no português usado no trabalho: reuniões, liderança de equipes, atendimento a clientes e contato com fornecedores e instituições. Ele também prepara o executivo para entender a cultura brasileira, como a informalidade, a importância do relacionamento pessoal e a forma de dar e receber feedback. Executivos recém-chegados podem começar por um programa de ambientação.',
-  },
-  {
-    question: 'Preciso ter conhecimento prévio do idioma para participar?',
-    answer:
-      'Não. Os programas atendem desde quem nunca estudou mandarim ou português até executivos que já falam o idioma e querem se aprofundar no vocabulário de negócios. Antes do início, avaliamos o nível de cada participante para definir o formato mais adequado.',
-  },
-  {
-    question: 'Em quanto tempo um executivo consegue se comunicar no novo idioma?',
-    answer:
-      'Depende da carga horária, da frequência das aulas e do objetivo definido. Em programas de preparação para viagens ou de ambientação, o foco está em frases essenciais e etiqueta, com resultados em poucas semanas. Para quem precisa conversar com autonomia, o caminho é mais longo e planejado em etapas. No diagnóstico inicial, definimos metas realistas para o prazo da empresa.',
-  },
-  {
-    question: 'Qual material didático é usado no treinamento?',
-    answer:
-      'Usamos a coleção de autoria própria do Centro Cultural China-Brasil, com mais de 20 obras publicadas e materiais digitais de apoio, que inclui títulos de mandarim para falantes de português e de português do Brasil para chineses. O material pode ser conhecido em detalhes na página Livros e Publicações do site.',
-  },
-  {
-    question: 'Como contratar o treinamento in company para executivos?',
-    answer:
-      'Basta entrar em contato pela nossa página de contato. Marcamos uma conversa para entender o objetivo da empresa, o idioma desejado, o número de participantes e a agenda dos executivos e, a partir disso, enviamos uma proposta personalizada.',
+      'Entre em contato com nossa equipe e informe o perfil dos participantes, o número de alunos e os objetivos do treinamento.',
+    link: { text: 'nossa equipe', to: '/contato' },
   },
 ]
 
@@ -556,7 +531,7 @@ useHead({
       <p class="text-caption">Trajetória institucional</p>
       <h2 id="trust-title">Empresas e instituições que fazem parte da nossa trajetória</h2>
       <p class="page-section__lead">
-        Ao longo de mais de duas décadas, tivemos a oportunidade de contribuir para a formação linguística e intercultural de profissionais de empresas e instituições de referência no Brasil e na China. Conheça algumas das organizações presentes em nossa trajetória.
+        Ao longo de mais de duas décadas, construímos vínculos de formação linguística e intercultural, cooperação cultural e atuação empresarial com organizações de referência no Brasil e na China. Conheça algumas das instituições presentes em nossa trajetória.
       </p>
 
       <h3 class="page-section__subtitle">Empresas e instituições brasileiras</h3>

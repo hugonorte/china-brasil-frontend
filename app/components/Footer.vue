@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { desktopNavLinks, legalLinks } from '~/utils/navigation'
-import { CONTACT_EMAIL, WHATSAPP_PHONE, WHATSAPP_URL } from '~/utils/contact'
+import { CONTACT_EMAIL, WHATSAPP_PHONE_INTL, WHATSAPP_URL } from '~/utils/contact'
 </script>
 
 <template>
@@ -47,11 +47,11 @@ import { CONTACT_EMAIL, WHATSAPP_PHONE, WHATSAPP_URL } from '~/utils/contact'
               class="app-footer__link app-footer__contact"
               target="_blank"
               rel="noopener noreferrer"
-              :aria-label="`WhatsApp: ${WHATSAPP_PHONE}`"
+              :aria-label="`WhatsApp: ${WHATSAPP_PHONE_INTL}`"
               data-cy="footer-whatsapp"
             >
               <WhatsAppIcon class="app-footer__icon" />
-              {{ WHATSAPP_PHONE }}
+              {{ WHATSAPP_PHONE_INTL }}
             </a>
           </li>
           <li>

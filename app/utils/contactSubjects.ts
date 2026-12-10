@@ -27,6 +27,7 @@ export const contactSubjectGroups = [
     label: 'Livros, Intercâmbio Cultural e outros',
     options: [
       { key: 'livros-duvidas', label: 'Livros e Materiais Didáticos' },
+      { key: 'producao-grafica-china', label: 'Produção gráfica e impressão de livros na China' },
       { key: 'intercambio', label: 'Intercâmbio Cultural' },
       { key: 'palestras', label: 'Palestras' },
     ],

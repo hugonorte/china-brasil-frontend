@@ -93,8 +93,8 @@ useHead({
           Torne-se professor de mandarim com quem é referência no ensino de chinês no Brasil
         </h2>
         <p class="curso-professores__lead">
-          O mandarim é uma das línguas que mais cresce no mundo, e ainda são poucos os professores
-          preparados para ensiná-lo a brasileiros. O
+          A formação de professores de mandarim contribui para ampliar o acesso ao ensino da língua chinesa e
+          fortalecer o intercâmbio educacional entre o Brasil e a China. O
           <strong>curso de formação de professores de mandarim</strong> do Centro Cultural China-Brasil
           Yuan Aiping é uma oportunidade para profissionais de Letras e do ensino de idiomas abrirem uma
           nova frente na carreira.
@@ -151,8 +151,11 @@ useHead({
             <figcaption>
               <strong>Yuan Aiping</strong>
               <span>
-                Fundadora do Centro Cultural, autora de mais de 20 obras publicadas e eleita pelo governo chinês uma
-                das melhores professoras de mandarim do mundo.
+                Graduada em Língua e Literatura Inglesa pela Hebei Normal University, Yuan Aiping lecionou
+                inglês na China durante 13 anos e foi professora de chinês na UniverCidade, no Rio de Janeiro.
+                Fundadora do Centro Cultural China–Brasil Yuan Aiping e autora de mais de 20 obras didáticas
+                publicadas no Brasil e na China, dedica sua trajetória ao ensino de idiomas e ao intercâmbio
+                educacional entre os dois países.
               </span>
             </figcaption>
           </figure>

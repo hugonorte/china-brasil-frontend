@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { desktopNavLinks, navigationMenu } from '~/utils/navigation'
-import { WHATSAPP_PHONE, WHATSAPP_URL } from '~/utils/contact'
+import { WHATSAPP_PHONE_INTL, WHATSAPP_URL } from '~/utils/contact'
 
 const isNavOpen = ref(false)
 const isHydrated = ref(false)
@@ -55,11 +55,14 @@ onUnmounted(() => {
               class="app-header__whatsapp"
               target="_blank"
               rel="noopener noreferrer"
-              :aria-label="`Fale conosco pelo WhatsApp: ${WHATSAPP_PHONE}`"
-              :title="`WhatsApp ${WHATSAPP_PHONE}`"
+              :aria-label="`Fale conosco pelo WhatsApp: ${WHATSAPP_PHONE_INTL}`"
+              :title="`WhatsApp ${WHATSAPP_PHONE_INTL}`"
               data-cy="header-whatsapp"
             >
-              <WhatsAppIcon class="app-header__whatsapp-icon" />
+              <span class="app-header__whatsapp-badge" aria-hidden="true">
+                <WhatsAppIcon class="app-header__whatsapp-icon" />
+              </span>
+              <span class="app-header__whatsapp-number">{{ WHATSAPP_PHONE_INTL }}</span>
             </a>
           </li>
         </ul>
@@ -115,6 +118,23 @@ onUnmounted(() => {
           @navigate="closeNav"
         />
       </ul>
+
+      <div class="app-header__nav-whatsapp-wrap">
+        <a
+          :href="WHATSAPP_URL"
+          class="app-header__nav-whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          :aria-label="`Fale conosco pelo WhatsApp: ${WHATSAPP_PHONE_INTL}`"
+          data-cy="mobile-nav-whatsapp"
+          @click="closeNav"
+        >
+          <span class="app-header__whatsapp-badge" aria-hidden="true">
+            <WhatsAppIcon class="app-header__whatsapp-icon" />
+          </span>
+          <span>{{ WHATSAPP_PHONE_INTL }}</span>
+        </a>
+      </div>
     </nav>
   </header>
 </template>
@@ -129,7 +149,7 @@ onUnmounted(() => {
   box-shadow: $shadow-soft;
 
   &__bar {
-    @include container(1400px);
+    @include container(1480px);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -209,26 +229,26 @@ onUnmounted(() => {
     }
   }
 
-  // Atalho do WhatsApp: círculo no verde da marca, com ícone branco.
+  // Atalho do WhatsApp: ícone verde clicável acompanhado do número institucional.
   &__whatsapp {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background-color: #25d366;
-    color: $white;
-    box-shadow: 0 4px 12px rgba(#25d366, 0.35);
-    transition: background-color $duration-normal $easing-brand,
-      transform $duration-normal $easing-brand;
+    gap: $space-2;
+    color: $color-heading-text;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color $duration-normal $easing-brand;
 
     @include focus-ring;
 
     &:hover,
     &:focus-visible {
-      background-color: #1ebe5d;
-      transform: scale(1.06);
+      color: #0e7c66;
+
+      .app-header__whatsapp-badge {
+        background-color: #1ebe5d;
+        transform: scale(1.06);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -236,14 +256,38 @@ onUnmounted(() => {
 
       &:hover,
       &:focus-visible {
-        transform: none;
+        .app-header__whatsapp-badge {
+          transform: none;
+        }
       }
     }
   }
 
+  &__whatsapp-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #25d366;
+    color: $white;
+    box-shadow: 0 4px 12px rgba(#25d366, 0.35);
+    transition: background-color $duration-normal $easing-brand,
+      transform $duration-normal $easing-brand;
+  }
+
   &__whatsapp-icon {
-    width: 24px;
-    height: 24px;
+    width: 21px;
+    height: 21px;
+  }
+
+  &__whatsapp-number {
+    font-size: $font-size-body-sm;
+    font-weight: $weight-semibold;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
   }
 
   &__toggle-bar {
@@ -317,7 +361,29 @@ onUnmounted(() => {
   }
 
   &__nav-list {
-    padding: 0 $space-5 $space-8;
+    padding: 0 $space-5 $space-6;
+  }
+
+  &__nav-whatsapp-wrap {
+    padding: $space-4 $space-5 $space-8;
+    border-top: 1px solid rgba($white, 0.12);
+  }
+
+  &__nav-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-3;
+    color: $white;
+    font-size: $font-size-body-md;
+    font-weight: $weight-semibold;
+    text-decoration: none;
+
+    @include focus-ring;
+
+    &:hover,
+    &:focus-visible {
+      color: $gold-300;
+    }
   }
 }
 </style>

@@ -21,16 +21,14 @@
         </div>
         <div class="sobre__col sobre__col--text">
           <p class="sobre__description">
-            Yuan Aiping nasceu na República Popular da China, é formada em língua e literatura inglesa pela
-            Hebei Normal University e lecionou inglês na China por 13 anos. Chegou ao Rio de Janeiro em 1997,
-            estudou português na UFRJ e na UERJ e, em 2001, obteve o Certificado de Proficiência em Língua
-            Portuguesa para Estrangeiros.
+            Yuan Aiping é professora, autora de mais de 20 obras didáticas e fundadora do Centro Cultural
+            China–Brasil Yuan Aiping e da Escola Chinesa Internacional. Radicada no Rio de Janeiro desde
+            1997, dedica sua trajetória à difusão do mandarim e à aproximação educacional e cultural entre a
+            China e o Brasil.
           </p>
           <p class="sobre__description">
-            Em 2004, fundou o Centro Cultural China-Brasil Yuan Aiping, com filiais em Pequim e Xangai, onde
-            são ministrados cursos de chinês para brasileiros e de português para chineses. É autora de mais
-            de 20 obras publicadas, foi eleita em 2015 pelo governo chinês uma das melhores professoras de
-            mandarim do mundo e, em 2017, recebeu o Título de Cidadã do Estado do Rio de Janeiro.
+            Recebeu reconhecimentos por sua contribuição à educação e à cultura, entre eles o Título de
+            Cidadã do Estado do Rio de Janeiro.
           </p>
 
           <NuxtLink to="/sobre-a-china-brasil" class="sobre__cta" data-cy="sobre-cta">

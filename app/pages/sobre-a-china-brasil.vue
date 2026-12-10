@@ -8,7 +8,7 @@ definePageMeta({
 useSeoMeta({
   title: 'Sobre o Centro Cultural China-Brasil Yuan Aiping',
   description:
-    'Desde 2004 no Rio de Janeiro, com filiais em Pequim e Xangai: ensino de mandarim e português, tradução, intercâmbio e conexões de negócios entre Brasil e China.',
+    'Desde 2004 no Rio de Janeiro, com filial ativa em Xangai: ensino de mandarim e português, tradução, intercâmbio e conexões de negócios entre Brasil e China.',
 })
 
 interface IconItem {
@@ -129,8 +129,8 @@ const highlights = [
       'Material infantil com conteúdo multimídia, cartões de jogos e exercícios lúdicos que mantêm o interesse pelo idioma.',
   },
   {
-    title: 'Filiais em Pequim e Xangai',
-    description: 'Apoio local para quem deseja estudar na China ou fazer um intercâmbio com tranquilidade.',
+    title: 'Filial em Xangai',
+    description: 'Apoio local na China para quem deseja estudar ou fazer um intercâmbio com tranquilidade.',
   },
   {
     title: 'Acervo cultural',
@@ -257,7 +257,6 @@ useHead({
     </section>
 
     <!-- 2. Números -->
-    <!-- PENDENTE ANTES DA PUBLICAÇÃO: confirmar se as 2 filiais na China referem-se à estrutura atual ou à trajetória histórica. -->
     <section aria-label="Nossa trajetória em números">
       <ul class="metrics-banner">
         <li class="metrics-banner__item">
@@ -267,10 +266,6 @@ useHead({
         <li class="metrics-banner__item">
           <span class="metrics-banner__number">20+</span>
           <span class="metrics-banner__text">Mais de 20 obras publicadas</span>
-        </li>
-        <li class="metrics-banner__item">
-          <span class="metrics-banner__number">02</span>
-          <span class="metrics-banner__text">Polos na trajetória na China (Pequim e Xangai)</span>
         </li>
       </ul>
     </section>

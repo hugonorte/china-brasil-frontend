@@ -89,19 +89,19 @@ const faqItems: FaqItem[] = [
       'Uma consultoria de negócios entre Brasil e China ajuda empresas e instituições a iniciar, conduzir e manter relações comerciais com o outro país. Na prática, isso envolve identificar parceiros confiáveis, preparar e acompanhar negociações, fazer a intermediação com empresas e instituições e orientar sobre as diferenças culturais e o ambiente de negócios. Nossa atuação reúne mais de 20 anos de experiência nos dois mercados.',
   },
   {
-    question: 'Preciso falar mandarim para fazer negócios com empresas chinesas?',
+    question: 'Preciso falar o idioma do outro país para conduzir negócios entre Brasil e China?',
     answer:
-      'Não. Muitas negociações são conduzidas em inglês ou com o apoio de intérpretes. O maior desafio costuma estar menos no idioma e mais nos códigos culturais: a forma de construir confiança, a hierarquia nas decisões e o que fica implícito nas conversas. É nesse ponto que o acompanhamento de quem conhece as duas culturas faz diferença.',
+      'Não. Muitas negociações são conduzidas em inglês ou com o apoio de intérpretes. Tanto para empresas brasileiras na China quanto para empresas chinesas no Brasil, o maior desafio costuma estar menos no idioma e mais nos códigos culturais: a forma de construir confiança, a hierarquia nas decisões e o que fica implícito nas conversas. É nesse ponto que o acompanhamento de quem conhece as duas culturas faz diferença.',
   },
   {
-    question: 'Como vocês identificam parceiros confiáveis na China?',
+    question: 'Como vocês identificam parceiros confiáveis no Brasil e na China?',
     answer:
-      'Com análise preliminar, referências e verificação de informações dentro do escopo contratado. Conforme o projeto, isso inclui análise documental, reputação no mercado, histórico de operações e, sempre que possível, contato direto e visitas. Nossa rede de relacionamentos na China permite checar informações que dificilmente aparecem em plataformas on-line, o que reduz o risco de escolher o parceiro errado.',
+      'Com análise preliminar, referências e verificação de informações dentro do escopo contratado. Conforme o projeto, isso inclui análise documental, reputação no mercado, histórico de operações e, sempre que possível, contato direto e visitas. Nossa rede de relacionamentos nos dois países permite checar informações que dificilmente aparecem em plataformas on-line, reduzindo o risco na escolha de parceiros.',
   },
   {
     question: 'Que tipo de empresa pode contratar a consultoria?',
     answer:
-      'Atendemos empresas de diferentes portes e segmentos, além de instituições e entidades de classe. Isso vale tanto para quem está dando os primeiros passos em direção à China quanto para quem já tem operações e deseja ampliá-las.',
+      'Atendemos empresas brasileiras e chinesas de diferentes portes e segmentos, além de instituições e entidades de classe. Isso vale tanto para quem está dando os primeiros passos no outro país quanto para quem já tem operações e deseja ampliá-las.',
   },
   {
     question: 'A consultoria atende empresas brasileiras e chinesas?',
@@ -210,10 +210,9 @@ useHead({
       <section class="page-section page-section--intro" aria-labelledby="intro-title">
         <h2 id="intro-title">Consultoria estratégica para negócios entre Brasil e China</h2>
         <p class="page-section__lead">
-          Oferecemos consultoria para empresas e instituições que querem fazer negócios com a China:
-          apoio na busca de parceiros, no desenvolvimento de relacionamentos e nas negociações entre os
-          dois países. Unimos experiência prática no Brasil e na China, conhecimento intercultural e uma
-          rede de contatos construída ao longo de mais de 20 anos.
+          Apoiamos empresas e instituições na busca de parceiros, no desenvolvimento de relacionamentos e nas
+          negociações entre Brasil e China. Unimos experiência prática, conhecimento intercultural e uma rede
+          de contatos construída ao longo de mais de 20 anos.
         </p>
         <NuxtLink to="/contato" class="page-section__cta">Converse sobre seu projeto</NuxtLink>
       </section>
@@ -251,7 +250,7 @@ useHead({
         <p class="text-caption">Método</p>
         <h2 id="method-title">Como trabalhamos</h2>
         <p class="page-section__lead">
-          Cada empresa chega com objetivos e níveis de maturidade diferentes em relação ao mercado chinês.
+          Cada empresa chega com objetivos e níveis de maturidade diferentes nas relações entre Brasil e China.
           Por isso, trabalhamos com um método claro, que dá previsibilidade ao processo sem engessar o que
           precisa ser ajustado a cada caso.
         </p>
@@ -340,7 +339,7 @@ useHead({
       <!-- 8. FAQ -->
       <section class="page-section" aria-labelledby="faq-title">
         <p class="text-caption">Dúvidas frequentes</p>
-        <h2 id="faq-title">Perguntas frequentes sobre negócios com a China</h2>
+        <h2 id="faq-title">Perguntas frequentes sobre negócios entre Brasil e China</h2>
         <FaqList :items="faqItems" />
       </section>
 
@@ -351,7 +350,7 @@ useHead({
           Conte-nos sua necessidade de negócios entre Brasil e China. Vamos avaliar juntos o caminho mais
           adequado.
         </p>
-        <NuxtLink to="/contato" class="cta-section__button">Falar com um consultor</NuxtLink>
+        <NuxtLink to="/contato" class="cta-section__button">Converse sobre seu projeto</NuxtLink>
       </section>
     </TextContent>
 </template>

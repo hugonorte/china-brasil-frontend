@@ -78,9 +78,9 @@ describe('Consistência institucional — obras publicadas, dados e redação da
 
   it('confere consistência do número de obras publicadas na Home e em Formação de Professores', () => {
     cy.visit('/')
-    cy.get('[data-cy="sobre"]').should('contain.text', '20 obras publicadas')
+    cy.get('[data-cy="sobre"]').should('contain.text', 'mais de 20 obras')
 
     cy.visit('/curso-formacao-professores')
-    cy.get('body').should('contain.text', 'mais de 20 obras publicadas')
+    cy.get('body').should('contain.text', 'mais de 20 obras')
   })
 })

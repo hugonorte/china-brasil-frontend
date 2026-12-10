@@ -49,22 +49,32 @@ defineProps<{
 
   &__link {
     display: flex;
+    align-items: center;
     justify-content: center;
+    padding: $space-2;
 
     @include focus-ring;
   }
 
+  // Logotipos sempre exibidos em suas cores originais, preservando proporções.
   &__img {
+    display: block;
     width: 100%;
     max-width: 140px;
     height: auto;
-    filter: grayscale(1);
-    opacity: 0.75;
-    transition: filter $duration-normal $easing-brand, opacity $duration-normal $easing-brand;
+    object-fit: contain;
+    transition: transform $duration-normal $easing-brand;
 
     &:hover {
-      filter: none;
-      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &:hover {
+        transform: none;
+      }
     }
   }
 }
